@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritik | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'midnight-ink': '#000000',
+                        'canvas-white': '#ffffff',
+                        'charcoal-border': '#171717',
+                        'shadow-base': '#0a0a0d',
+                        'pale-ash': '#f5f5f5',
+                        'accent-green': '#a3e635',
+                        'card-saffron': '#fef3c8',
+                        'card-lavender': '#fae9ff',
+                        'card-mint': '#d2fae5',
+                        'card-pink': '#f5d1fe',
+                        'highlight-yellow': '#fbbf25',
+                    },
+                    backgroundImage: {
+                        'honey-dew-gradient': 'linear-gradient(rgb(253, 229, 177), rgb(252, 214, 131))',
+                        'lime-spritz-gradient': 'linear-gradient(rgb(219, 244, 181), rgb(198, 238, 137))',
+                        'sky-breeze-gradient': 'linear-gradient(rgb(137, 229, 240), rgb(182, 239, 246) 27%, rgb(204, 243, 250) 35%, rgb(197, 243, 248) 55%)',
+                    },
+                    fontFamily: {
+                        satoshi: ['Satoshi', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'subtle': '2px 2px 0px 0px #0a0a0d',
+                        'subtle-2': '4px 4px 0px 0px #0a0a0d',
+                        'subtle-3': '1px 1px 0px 0px #0a0a0d',
+                        'subtle-4': '4px 4px 0px 0px #171717',
+                    },
+                    borderRadius: {
+                        'md': '4px',
+                        'lg': '8px',
+                        'xl': '16px',
+                        'pill': '100px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            scroll-behavior: smooth;
+            font-family: 'Satoshi', sans-serif;
+            font-weight: 500;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+            border-left: 1px solid #171717;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a3e635;
+            border-left: 1px solid #171717;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #000000; 
+        }
+        
+        /* Funky scrollbar for mobile carousel */
+        .funky-scrollbar::-webkit-scrollbar {
+            height: 14px;
+        }
+        .funky-scrollbar::-webkit-scrollbar-track {
+            background: #fdf2f8;
+            border-top: 2px solid #171717;
+            border-bottom: 2px solid #171717;
+        }
+        .funky-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #171717;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="selection:bg-accent-green selection:text-midnight-ink font-satoshi bg-canvas-white text-midnight-ink">
+
+    <nav class="fixed w-full z-50 bg-canvas-white border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-2xl text-midnight-ink tracking-tight border border-transparent hover:bg-accent-green hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-1 rounded-md transition-all duration-300 cursor-pointer inline-block" onclick="window.scrollTo(0,0)">Ritik.</span>
+                </div>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#about" class="text-midnight-ink border border-transparent hover:bg-card-saffron hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-2 rounded-md text-sm font-bold transition-all">About</a>
+                    <a href="#skills" class="text-midnight-ink border border-transparent hover:bg-card-lavender hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-2 rounded-md text-sm font-bold transition-all">Arsenal</a>
+                    <a href="#projects" class="text-midnight-ink border border-transparent hover:bg-card-pink hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-2 rounded-md text-sm font-bold transition-all">Projects</a>
+                    <a href="#achievements" class="text-midnight-ink border border-transparent hover:bg-highlight-yellow hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-2 rounded-md text-sm font-bold transition-all">Achievements</a>
+                    <a href="#certifications" class="text-midnight-ink border border-transparent hover:bg-card-saffron hover:border-charcoal-border hover:shadow-subtle hover:-translate-y-0.5 px-3 py-2 rounded-md text-sm font-bold transition-all">Certifications</a>
+                    <a href="#contact" class="bg-accent-green text-midnight-ink font-bold border border-charcoal-border px-6 py-2 rounded-md text-sm shadow-subtle hover:-translate-y-0.5 hover:shadow-subtle-2 transition-all">Contact Me</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-midnight-ink focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-canvas-white px-4 pt-2 pb-4 border-b border-charcoal-border">
+            <a href="#about" class="block text-midnight-ink font-bold border border-transparent hover:bg-card-saffron hover:border-charcoal-border px-3 py-2 rounded-md text-base transition-all">About</a>
+            <a href="#skills" class="block text-midnight-ink font-bold border border-transparent hover:bg-card-lavender hover:border-charcoal-border px-3 py-2 rounded-md text-base transition-all">Arsenal</a>
+            <a href="#projects" class="block text-midnight-ink font-bold border border-transparent hover:bg-card-pink hover:border-charcoal-border px-3 py-2 rounded-md text-base transition-all">Projects</a>
+            <a href="#achievements" class="block text-midnight-ink font-bold border border-transparent hover:bg-highlight-yellow hover:border-charcoal-border px-3 py-2 rounded-md text-base transition-all">Achievements</a>
+            <a href="#certifications" class="block text-midnight-ink font-bold border border-transparent hover:bg-card-saffron hover:border-charcoal-border px-3 py-2 rounded-md text-base transition-all">Certifications</a>
+            <a href="#contact" class="block text-accent-green font-bold mt-2">Contact Me</a>
+        </div>
+    </nav>
+
+    <section id="about" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-sky-breeze-gradient border-b border-charcoal-border">
+        
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 bg-canvas-white text-midnight-ink font-bold border border-charcoal-border rounded-pill text-xs shadow-subtle mb-8 hover:-translate-y-1 hover:shadow-subtle-2 hover:bg-highlight-yellow transition-all duration-300 cursor-pointer">
+                        👋 Hello, I'm Ritik
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-midnight-ink mb-6 leading-tight">
+                        Building with <br/><span class="bg-accent-green px-2 border border-charcoal-border shadow-subtle-3 hover:shadow-subtle hover:-translate-y-1 hover:rotate-0 inline-block mt-2 transform -rotate-1 transition-all duration-300 cursor-pointer">Code, Data & AI</span>
+                    </h1>
+                    <p class="text-lg text-midnight-ink mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Computer Science student building <span class="bg-card-lavender px-1.5 py-0.5 rounded font-bold border border-charcoal-border shadow-subtle-3 -rotate-1 inline-block cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-subtle hover:rotate-0">practical software</span>, <span class="bg-card-mint px-1.5 py-0.5 rounded font-bold border border-charcoal-border shadow-subtle-3 rotate-1 inline-block mx-1 cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-subtle hover:rotate-0">data-driven tools</span>, and <span class="bg-card-saffron px-1.5 py-0.5 rounded font-bold border border-charcoal-border shadow-subtle-3 -rotate-1 inline-block mx-1 cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-subtle hover:rotate-0">AI-powered solutions</span>. Always learning, building, and pushing ideas from <span class="bg-card-pink px-1.5 py-0.5 rounded font-bold border border-charcoal-border shadow-subtle-3 rotate-1 inline-block mx-1 cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-subtle hover:rotate-0">concept to reality</span>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+                        <a href="mailto:ritikkumarabcd2006@gmail.com" class="w-full sm:w-auto text-center px-6 py-3 bg-accent-green text-midnight-ink font-bold rounded-md border border-charcoal-border shadow-subtle hover:-translate-y-0.5 hover:shadow-subtle-2 transition-all">
+                            Get in Touch
+                        </a>
+                        <a href="cv.pdf" download class="w-full sm:w-auto text-center px-6 py-3 bg-highlight-yellow text-midnight-ink font-bold rounded-md border border-charcoal-border shadow-subtle hover:-translate-y-0.5 hover:shadow-subtle-2 transition-all">
+                            <i class="fas fa-download mr-2"></i> Download CV
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center justify-center lg:justify-start gap-2 text-midnight-ink font-bold text-sm">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Rajasthan, India</span>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="skills" class="py-12 md:py-24 bg-canvas-white border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl font-bold tracking-tight text-midnight-ink mb-4">Technical Arsenal</h2>
+                <p class="text-lg text-midnight-ink font-medium max-w-2xl mx-auto">A quick look at the languages and tools I use to build data-driven applications.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12 pb-4">
+                <!-- Languages Category -->
+                <div class="bg-card-saffron p-8 rounded-xl border border-charcoal-border shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                    <div class="flex items-center gap-3 mb-8 border-b-2 border-charcoal-border pb-4">
+                        <i class="fas fa-code text-2xl text-midnight-ink"></i>
+                        <h3 class="text-2xl font-bold text-midnight-ink">Languages</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="relative flex items-center gap-4 bg-canvas-white p-2 pl-4 pb-4 rounded-sm border border-charcoal-border shadow-subtle mt-4 rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                            <!-- Pushpin -->
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-500 border-2 border-charcoal-border shadow-[2px_2px_0_0_#171717] z-10">
+                                <div class="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-white opacity-70"></div>
+                            </div>
+                            <i class="fab fa-python text-xl text-midnight-ink w-8 text-center"></i>
+                            <div>
+                                <h4 class="font-bold text-midnight-ink text-sm">Python</h4>
+                                <p class="text-xs font-medium text-midnight-ink">OOP &bull; Problem Solving</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-4 bg-canvas-white p-2 pl-4 pb-4 rounded-sm border border-charcoal-border shadow-subtle mt-4 rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                            <!-- Pushpin -->
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-500 border-2 border-charcoal-border shadow-[2px_2px_0_0_#171717] z-10">
+                                <div class="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-white opacity-70"></div>
+                            </div>
+                            <i class="fab fa-js text-xl text-midnight-ink w-8 text-center"></i>
+                            <div>
+                                <h4 class="font-bold text-midnight-ink text-sm">JavaScript (HTML/CSS)</h4>
+                                <p class="text-xs font-medium text-midnight-ink">Interactive Web Development</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-4 bg-canvas-white p-2 pl-4 pb-4 rounded-sm border border-charcoal-border shadow-subtle mt-4 rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                            <!-- Pushpin -->
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-500 border-2 border-charcoal-border shadow-[2px_2px_0_0_#171717] z-10">
+                                <div class="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-white opacity-70"></div>
+                            </div>
+                            <span class="font-bold text-lg text-midnight-ink w-8 text-center">C</span>
+                            <div>
+                                <h4 class="font-bold text-midnight-ink text-sm">C Programming</h4>
+                                <p class="text-xs font-medium text-midnight-ink">Systems & Core Logic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Tools Category -->
+                <div class="bg-card-lavender p-8 rounded-xl border border-charcoal-border shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                    <div class="flex items-center gap-3 mb-8 border-b-2 border-charcoal-border pb-4">
+                        <i class="fas fa-toolbox text-2xl text-midnight-ink"></i>
+                        <h3 class="text-2xl font-bold text-midnight-ink">Frameworks & Tools</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="relative flex items-center gap-4 bg-canvas-white p-2 pl-4 pb-4 rounded-sm border border-charcoal-border shadow-subtle mt-4 rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                            <!-- Pushpin -->
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-500 border-2 border-charcoal-border shadow-[2px_2px_0_0_#171717] z-10">
+                                <div class="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-white opacity-70"></div>
+                            </div>
+                            <i class="fab fa-git-alt text-xl text-midnight-ink w-8 text-center"></i>
+                            <div>
+                                <h4 class="font-bold text-midnight-ink text-sm">Git & GitHub</h4>
+                                <p class="text-xs font-medium text-midnight-ink">Version Control & Open Source</p>
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-4 bg-canvas-white p-2 pl-4 pb-4 rounded-sm border border-charcoal-border shadow-subtle mt-4 rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                            <!-- Pushpin -->
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-500 border-2 border-charcoal-border shadow-[2px_2px_0_0_#171717] z-10">
+                                <div class="absolute top-0.5 left-0.5 w-1 h-1 rounded-full bg-white opacity-70"></div>
+                            </div>
+                            <i class="fas fa-brain text-xl text-midnight-ink w-8 text-center"></i>
+                            <div>
+                                <h4 class="font-bold text-midnight-ink text-sm">AI Tools</h4>
+                                <p class="text-xs font-medium text-midnight-ink">Research &bull; Productivity &bull; Automation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section id="experience" class="py-12 md:py-24 bg-pale-ash border-b border-charcoal-border relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto">
+                
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight text-midnight-ink mb-8 flex items-center gap-3">
+                        Education
+                    </h2>
+                    <div class="bg-canvas-white p-6 rounded-lg border border-charcoal-border shadow-subtle hover:-translate-y-1 transition duration-300 mb-6">
+                        <h3 class="text-xl font-bold text-midnight-ink">12th Grade - Birla School Pilani</h3>
+                        <p class="text-sm font-bold text-charcoal-border mt-1 border-b border-charcoal-border pb-3 mb-3 inline-block">Score: 85%</p>
+                        <p class="text-md text-midnight-ink leading-relaxed font-medium">Completed senior secondary education with a strong foundation in science and mathematics.</p>
+                    </div>
+
+                    <div class="bg-canvas-white p-6 rounded-lg border border-charcoal-border shadow-subtle hover:-translate-y-1 transition duration-300">
+                        <h3 class="text-xl font-bold text-midnight-ink">10th Grade - Birla School Pilani</h3>
+                        <p class="text-sm font-bold text-charcoal-border mt-1 border-b border-charcoal-border pb-3 mb-3 inline-block">Score: 80%</p>
+                        <p class="text-md text-midnight-ink leading-relaxed font-medium">Completed secondary education with an excellent academic track record.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+<section id="projects" class="py-12 md:py-24 bg-lime-spritz-gradient border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-4xl font-bold tracking-tight text-midnight-ink mb-4">Featured Projects</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-canvas-white rounded-lg border border-charcoal-border shadow-subtle hover:shadow-subtle-2 hover:-translate-y-1 transition-all flex flex-col group">
+                <div class="h-64 border-b border-charcoal-border bg-card-lavender flex items-center justify-center relative overflow-hidden">
+                    <div class="text-center relative z-10 p-8 bg-canvas-white border border-charcoal-border shadow-subtle-3 transform rotate-2 group-hover:rotate-0 transition-transform">
+                        <i class="fas fa-microchip text-5xl text-midnight-ink mb-3"></i>
+                        <h3 class="text-midnight-ink font-bold text-3xl">IoT Smart Opener</h3>
+                    </div>
+                </div>
+                
+                <div class="p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start mb-4 flex-col md:flex-row gap-2 md:gap-0">
+                        <h3 class="text-3xl font-bold text-midnight-ink">IoT Enabled Smart Opener</h3>
+                        <div class="bg-pale-ash border border-charcoal-border px-4 py-1.5 rounded-pill text-sm font-bold text-midnight-ink">
+                            Jan 2026 – Feb 2026
+                        </div>
+                    </div>
+                    
+                    <ul class="text-md text-midnight-ink font-medium mb-8 leading-relaxed space-y-3 list-disc pl-5">
+                        <li>Designed and implemented an IoT-based smart door opener integrating ESP32 microcontroller with Wi-Fi connectivity, enabling secure remote access via mobile/web interface.</li>
+                        <li>Built a real-time control system using MQTT protocol, supporting instant open/close commands with feedback on device status.</li>
+                        <li>Developed a mobile-friendly dashboard for users to monitor lock state, manage access permissions, and receive notifications.</li>
+                        <li>Engineered role-based access control for multiple users (primary owner vs. guest access), ensuring secure authentication and usage tracking.</li>
+                    </ul>
+                    
+                    <div class="flex flex-wrap gap-2 mt-auto mb-8">
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">ESP32</span>
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">Arduino IDE</span>
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">MQTT</span>
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">Node.js</span>
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">C++</span>
+                        <span class="px-4 py-1.5 bg-pale-ash border border-charcoal-border text-sm font-bold rounded-pill text-midnight-ink">CSS</span>
+                    </div>
+                    
+                    <a href="https://github.com/mandiwalhkm22-sketch" target="_blank" class="w-full md:w-auto self-start text-center px-6 py-3 bg-canvas-white text-midnight-ink font-bold border border-charcoal-border rounded-md shadow-subtle hover:shadow-subtle-2 transition-all flex items-center gap-2">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="achievements" class="py-12 md:py-24 bg-canvas-white border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-4xl font-bold tracking-tight text-midnight-ink mb-4">Achievements</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-card-mint rounded-lg border border-charcoal-border shadow-subtle p-8 hover:-translate-y-1 hover:shadow-subtle-2 transition-all flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-canvas-white border border-charcoal-border rounded-lg flex items-center justify-center shadow-subtle-3">
+                            <i class="fas fa-graduation-cap text-2xl text-midnight-ink"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-midnight-ink">12th Grade</h3>
+                    </div>
+                    <p class="text-xl font-medium text-midnight-ink mb-6">Birla School Pilani</p>
+                    <div class="inline-block bg-canvas-white border border-charcoal-border px-4 py-2 rounded-pill text-sm font-bold shadow-subtle-3 w-max">
+                        <i class="fas fa-star text-highlight-yellow mr-1"></i> Score: 85%
+                    </div>
+                </div>
+
+                <div class="bg-card-pink rounded-lg border border-charcoal-border shadow-subtle p-8 hover:-translate-y-1 hover:shadow-subtle-2 transition-all flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-canvas-white border border-charcoal-border rounded-lg flex items-center justify-center shadow-subtle-3">
+                            <i class="fas fa-school text-2xl text-midnight-ink"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-midnight-ink">10th Grade</h3>
+                    </div>
+                    <p class="text-xl font-medium text-midnight-ink mb-6">Birla School Pilani</p>
+                    <div class="inline-block bg-canvas-white border border-charcoal-border px-4 py-2 rounded-pill text-sm font-bold shadow-subtle-3 w-max">
+                        <i class="fas fa-star text-highlight-yellow mr-1"></i> Score: 80%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="certifications" class="py-12 md:py-24 bg-canvas-white border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-4xl font-bold tracking-tight text-midnight-ink mb-4">Certifications</h2>
+                <p class="text-lg text-midnight-ink font-medium max-w-2xl">Official courses and credentials I've earned to level up my skills.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cert 1: Saylor Python -->
+                <div class="bg-card-lavender p-8 rounded-xl border border-charcoal-border shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all group relative overflow-hidden flex flex-col h-full">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-canvas-white border border-charcoal-border rounded-lg flex items-center justify-center shadow-subtle-3">
+                            <i class="fas fa-certificate text-2xl text-midnight-ink group-hover:rotate-12 transition-transform"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-midnight-ink uppercase tracking-wider">Jan 2026</p>
+                            <p class="text-sm font-medium text-midnight-ink">Saylor Academy</p>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-midnight-ink mb-6 leading-tight">CS105: Introduction to Python</h3>
+                    <div class="pt-6 border-t-2 border-charcoal-border/20">
+                        <div class="text-sm font-bold text-midnight-ink mb-2">ID: 7554730140PY</div>
+                        <a href="https://saylor.org" target="_blank" class="inline-flex items-center gap-2 font-bold text-midnight-ink hover:gap-3 transition-all">
+                            Verify Credential <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-canvas-white text-midnight-ink py-12 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+
+            <h2 class="text-5xl font-bold tracking-tight text-midnight-ink mb-6">
+                Let's <span class="bg-accent-green px-2 border border-charcoal-border shadow-subtle-3 hover:shadow-subtle hover:-translate-y-1 hover:rotate-0 inline-block transform rotate-2 transition-all duration-300 cursor-pointer">Connect</span>
+            </h2>
+            <p class="text-midnight-ink font-medium mb-12 max-w-xl mx-auto text-lg leading-relaxed">
+                I'm currently looking for internships and collaborative projects. Feel free to reach out via social media or check out my code repositories.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:ritikkumarabcd2006@gmail.com" class="flex items-center justify-center w-14 h-14 bg-highlight-yellow border border-charcoal-border rounded-lg shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all" title="Email Me">
+                    <i class="fas fa-envelope text-2xl text-midnight-ink"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ritik-kumar-3b3934392" target="_blank" class="flex items-center justify-center w-14 h-14 bg-card-mint border border-charcoal-border rounded-lg shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all">
+                    <i class="fab fa-linkedin text-2xl text-midnight-ink"></i>
+                </a>
+
+                <a href="tel:+918949460140" class="flex items-center justify-center w-14 h-14 bg-card-lavender border border-charcoal-border rounded-lg shadow-subtle hover:-translate-y-1 hover:shadow-subtle-2 transition-all" title="Call Me">
+                    <i class="fas fa-phone text-2xl text-midnight-ink"></i>
+                </a>
+
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-charcoal-border text-sm font-bold text-midnight-ink">
+                <p>&copy; 2026 Ritik. Build playfully.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = menu.querySelectorAll('a');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+    <!-- 3D Scripts & Particles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate Sections
+            gsap.utils.toArray('section').forEach(section => {
+                gsap.from(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power3.out"
+                });
+            });
+
+            // Stagger Cards in Skills & Projects
+            gsap.utils.toArray('#skills .space-y-4 > div, #projects .grid > div').forEach(card => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 40,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: "back.out(1.7)"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
